@@ -6,13 +6,15 @@
 /*   By: joseribe <joseribe@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 13:54:35 by joseribe          #+#    #+#             */
-/*   Updated: 2026/11/18 20:48:54 by joseribe         ###   ########.fr       */
+/*   Updated: 2026/11/26 12:45:54 by joseribe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
 #include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <bsd/string.h>
 
 #include "ft_isalpha.c"
 #include "ft_isdigit.c"
@@ -24,12 +26,17 @@
 #include "ft_bzero.c"
 #include "ft_memcpy.c"
 #include "ft_memmove.c"
+#include "ft_strlcpy.c"
+#include "ft_strlcat.c"
 #include "ft_toupper.c"
 #include "ft_tolower.c"
 #include "ft_strchr.c"
 #include "ft_strrchr.c"
 #include "ft_strncmp.c"
 #include "ft_memchr.c"
+#include "ft_memcmp.c"
+#include "ft_strnstr.c"
+#include "ft_atoi.c"
 
 int	main(void)
 {
@@ -89,8 +96,7 @@ int	main(void)
 		s2
 	);
 // ft_memcpy
-	char	d1[50];
-	char	d2[50];
+	char	d1[50],	d2[50];
 	char	s3[] = "Just a bunch of words";
 	ft_memcpy(d1, s3, 6 * sizeof(char));
 	memcpy(d2, s3, 6 * sizeof(char));
@@ -100,8 +106,7 @@ int	main(void)
 		d2
 	);
 // ft_memmove
-	char	d3[50];
-	char	d4[50];
+	char	d3[50], d4[50];
 	char	s4[] = "Just a bunch of words";
 	char	s5[] = "Just a bunch of words";
 	ft_memmove(d3, s4, 10 * sizeof(char));
@@ -110,6 +115,24 @@ int	main(void)
 		"ft_memmove = %s | memmove = %s \n",
 		d3,
 		d4
+	);
+// ft_strlcpy
+	char	d5[50], d6[50];
+	int	n1, n2;
+	n1 = ft_strlcpy(d5, s3, 7 * sizeof(char));
+	n2 = strlcpy(d6, s3, 7 * sizeof(char));
+	printf(
+		"ft_strlcpy  = %s, size: %d | strlcpy = %s, size: %d \n",
+		d5, n1,
+		d6, n2
+	);
+// ft_strlcat
+	n1 = ft_strlcat(d5, s, 10 * sizeof(char));
+	n2 = strlcat(d6, s, 10 * sizeof(char));
+	printf(
+		"ft_strlcat  = %s, size: %d | strlcat = %s, size: %d \n",
+		d5, n1,
+		d6, n2
 	);
 // ft_toupper
 	printf(
@@ -129,17 +152,17 @@ int	main(void)
 	c1 = ft_strchr(s3, 'o');
 	c2 = strchr(s3, 'o');
 	printf(
-		"ft_strchr  = %c | strchr = %c \n",
-		*(c1 + 1),
-		*(c2 + 1)
+		"ft_strchr  = %s | strchr = %s \n",
+		c1,
+		c2
 	);
 // ft_strrchr
 	c1 = ft_strrchr(s3, 'o');
 	c2 = strrchr(s3, 'o');
 	printf(
-		"ft_strrchr = %c | strrchr = %c \n",
-		*(c1 + 1),	
-		*(c2 + 1)
+		"ft_strrchr = %s | strrchr = %s \n",
+		c1,	
+		c2
 	);
 // ft_strncmp
 	printf(
@@ -154,6 +177,29 @@ int	main(void)
 		"ft_memchr  = %c | memchr = %c \n",
 		*(c1 + 1),
 		*(c2 + 1)
+	);
+// ft_memcmp
+	char	s6[] = "Juas a bunch of words";
+	printf(
+		"ft_memcmp = %d | memcmp = %d \n",
+		ft_memcmp(s3, s6, 4),
+		memcmp(s3, s6, 4)
+	);
+// ft_strnstr
+	char	s7[] = "bunch";
+	c1 = ft_strnstr(s3, s7, 12);
+	c2 = strnstr(s3, s7, 12);
+	printf(
+		"ft_strnstr = %s | strnstr = %s \n",
+		c1,
+		c2
+	);
+// ft_atoi
+	char	s8[] = "	a-123++++ffa";
+	printf(
+		"ft_atoi = %d | atoi = %d \n",
+		ft_atoi(s8),
+		atoi(s8)
 	);
 	return (0);
 }
