@@ -16,6 +16,7 @@
 #include <string.h>
 #include <bsd/string.h>
 
+//########### PART 1 #############
 #include "ft_isalpha.c"
 #include "ft_isdigit.c"
 #include "ft_isalnum.c"
@@ -37,12 +38,18 @@
 #include "ft_memcmp.c"
 #include "ft_strnstr.c"
 #include "ft_atoi.c"
-
+// Malloc functions
 #include "ft_calloc.c"
 #include "ft_strdup.c"
 
+//########### PART 2 #############
+#include "ft_substr.c"
+#include "ft_strjoin.c"
+#include "ft_strtrim.c"
+
 int	main(void)
 {
+//########### PART 1 #############
 // ft_isalpha
 	printf(
 		"ft_isalpha = %d | isalpha = %d \n", 
@@ -229,5 +236,19 @@ int	main(void)
 	);
     free(s9);
     free(s10);
+
+//########### PART 2 #############
+
+// ft_substr
+    char    *s11 = ft_substr(s3, 7, 10);
+	printf("ft_substr  = %s \n",
+        s11
+	);
+    
+// ft_strjoin
+    char    *s12 = ft_strjoin(s3, s11);
+	printf("ft_strjoin = %s \n",
+        s12
+	);
 	return (0);
 }
