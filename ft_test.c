@@ -38,6 +38,9 @@
 #include "ft_strnstr.c"
 #include "ft_atoi.c"
 
+#include "ft_calloc.c"
+#include "ft_strdup.c"
+
 int	main(void)
 {
 // ft_isalpha
@@ -201,5 +204,30 @@ int	main(void)
 		ft_atoi(s8),
 		atoi(s8)
 	);
+// ft_calloc
+    n1 = 10;
+    int *v1 = ft_calloc(n1, sizeof(int));
+	int *v2 = calloc(n1, sizeof(int));
+    n2 = n1;
+	printf("ft_calloc : ");   
+    while (n1 > 0)
+        printf("%d ", v1[n2 - n1--]);
+    printf("\ncalloc    : ");
+    n1 = n2;
+    while (n1 > 0)
+        printf("%d ", v2[n2 - n1--]);
+    printf("\n");
+    free(v1);
+    free(v2);
+// ft_strdup
+    char    *s9 = ft_strdup(s3);
+    char    *s10 = strdup(s3);
+	printf(
+		"ft_strdup  = %s | strdup  = %s \n",
+		s9,
+		s10
+	);
+    free(s9);
+    free(s10);
 	return (0);
 }

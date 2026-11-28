@@ -22,7 +22,7 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 		if (*big == *little)
 		{
 			if (*(little + 1) == '\0')
-				return ((char *)(big - n));
+				return ((char *) big - n);
 			little++;
 			n++;
 		}

@@ -12,13 +12,13 @@
 
 void	*ft_memmove(void *dest, const void *src, size_t n)
 {
-	int	i;
+	size_t	i;
 	char	temp[n];
 	char	*d;
 	const char	*s;
 
-	d = dest;
-	s = src;
+	d = (char *) dest;
+	s = (const char *) src;
 	i = 0;
 	while (n > 0)
 	{
@@ -32,5 +32,5 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 		d++;
 		i--;
 	}
-	return (dest);
+	return ((void *) dest);
 }
